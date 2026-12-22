@@ -21,6 +21,10 @@ class PostPageTests(TestCase):
         for url in (reverse('home'), reverse('details', args=[self.post.pk])):
             self.assertContains(self.client.get(url), 'No image story')
 
+    def test_imageless_post_uses_placeholder(self):
+        for url in (reverse('home'), reverse('details', args=[self.post.pk])):
+            self.assertContains(self.client.get(url), '/static/images/placeholder.svg')
+
     def test_department_menu_lists_category_posts(self):
         response = self.client.get(reverse('home'))
         menu = response.content.decode().split('megamenu-tabs-pane', 1)[1]

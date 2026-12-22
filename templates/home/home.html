@@ -11,7 +11,7 @@
 					<div class="item">
 						<div class="ts-post-thumb">
 							<a href="{% url 'details' obj.pk %}">
-								{% if obj.image %}<img class="img-fluid" src="{{ obj.image.url }}" alt="">{% endif %}
+								<img class="img-fluid" src="{% if obj.image %}{{ obj.image.url }}{% else %}{% static 'images/placeholder.svg' %}{% endif %}" alt="">
 							</a>
 						</div>
 
@@ -56,7 +56,7 @@
 								<a class="nav-item nav-link active" id="nav-home-tab" data-toggle="tab" href="{% url 'details' obj.pk %}"
 									role="tab" aria-controls="nav-home" aria-selected="true">
 									<div class="post-content media">
-										{% if obj.image %}<img class="d-flex" src="{{ obj.image.url }}" alt="">{% endif %}
+										<img class="d-flex" src="{% if obj.image %}{{ obj.image.url }}{% else %}{% static 'images/placeholder.svg' %}{% endif %}" alt="">
 										<div class="media-body align-self-center">
 											<h4 class="post-title">
 												{{ obj.title }}
@@ -88,7 +88,7 @@
 								<div class="ts-post-thumb">
 									<a class="post-cat ts-blue-bg" href="{% url 'details' obj.pk %}">{{obj.category}}</a>
 									<a href="#">
-										{% if obj.image %}<img class="img-fluid" src="{{ obj.image.url }}" alt="">{% endif %}
+										<img class="img-fluid" src="{% if obj.image %}{{ obj.image.url }}{% else %}{% static 'images/placeholder.svg' %}{% endif %}" alt="">
 									</a>
 
 								</div>
@@ -125,7 +125,7 @@
 								<div class="ts-post-thumb">
 									<a class="post-cat ts-blue-bg" href="{% url 'details' obj.pk %}">{{obj.category}}</a>
 									<a href="{% url 'details' obj.pk %}">
-										{% if obj.image %}<img class="img-fluid" src="{{ obj.image.url }}" alt="">{% endif %}
+										<img class="img-fluid" src="{% if obj.image %}{{ obj.image.url }}{% else %}{% static 'images/placeholder.svg' %}{% endif %}" alt="">
 									</a>
 
 								</div>
@@ -191,7 +191,7 @@
 						</h3>
 						{% for post in popular %}
 						<div class="post-content media">
-							{% if post.image %}<img class="d-flex sidebar-img" src="{{ post.image.url }}" alt="">{% endif %}
+							<img class="d-flex sidebar-img" src="{% if post.image %}{{ post.image.url }}{% else %}{% static 'images/placeholder.svg' %}{% endif %}" alt="">
 							<div class="media-body align-self-center">
 								<h4 class="post-title">
 									<a href="{% url 'details' post.pk %}">{{ post.title }}</a>
@@ -233,7 +233,7 @@
 								<a class="nav-item nav-link active" id="nav-home-tab" data-toggle="tab" href="{% url 'details' obj.pk %}"
 									role="tab" aria-controls="nav-home" aria-selected="true">
 									<div class="post-content media">
-										{% if obj.image %}<img class="d-flex" src="{{ obj.image.url }}" alt="">{% endif %}
+										<img class="d-flex" src="{% if obj.image %}{{ obj.image.url }}{% else %}{% static 'images/placeholder.svg' %}{% endif %}" alt="">
 										<div class="media-body align-self-center">
 											<h4 class="post-title">
 												{{ obj.title }}

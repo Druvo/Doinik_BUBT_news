@@ -176,7 +176,7 @@
 																<div class="ts-post-thumb">
 																	<a class="post-cat ts-purple-bg" href="{% url 'details' objpost.pk %}">{{ objpost.category }}</a>
 																	<a href="{% url 'details' objpost.pk %}">
-																		{% if objpost.image %}<img class="img-fluid" src="{{ objpost.image.url }}" alt="">{% endif %}
+																		<img class="img-fluid" src="{% if objpost.image %}{{ objpost.image.url }}{% else %}{% static 'images/placeholder.svg' %}{% endif %}" alt="">
 																	</a>
 																</div>
 																<div class="post-content">
