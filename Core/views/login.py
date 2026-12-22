@@ -21,12 +21,9 @@ class Login(View):
         if form.is_valid():
             email = form.cleaned_data['email']
             password = form.cleaned_data['password']
-            print(email, password, "*" * 100)
             user = authenticate(email=email, password=password)
-            print(f'USER: {user}')
 
             if user is not None:
-                print(f'USER TYPE: { user.user_type}')
                 if user.is_active:
                     login(request, user)
                     request.session['email'] = user.email

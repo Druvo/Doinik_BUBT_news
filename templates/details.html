@@ -13,7 +13,7 @@
 							<ul class="post-meta-info">
 								<li class="author">
 									<a href="#">
-										<img src="{{ object.image.url }}" alt=""> {{ object.author }}
+										<img src="{% if object.image %}{{ object.image.url }}{% else %}{% static 'images/placeholder.svg' %}{% endif %}" alt=""> {{ object.author }}
 									</a>
 								</li>
 								<li>
@@ -26,7 +26,7 @@
 
 						<div class="post-content-area">
 						
-							<div class="single-big-img img-ovarlay" style="background-image: url({{ object.image.url }})"></div>
+							<div class="single-big-img img-ovarlay" {% if object.image %}style="background-image: url({{ object.image.url }})"{% endif %}></div>
 						</div>
 					</div>
 				</div>
@@ -119,12 +119,6 @@
 							</div>
 							<!-- widgets end-->
 
-							<div class="widgets widget-banner">
-								<a href="#">
-									<img class="img-fluid" src="images/banner/sidebar-banner2.jpg" alt="">
-								</a>
-							</div>
-							<!-- widgets end-->
 							<div class="post-list-item widgets">
 								<!-- Nav tabs -->
 								<ul class="nav nav-tabs" role="tablist">
@@ -141,7 +135,7 @@
 									<div role="tabpanel" class="tab-pane active ts-grid-box post-tab-list" id="home">
 										{% for obj in latest_news %}
 										<div class="post-content media">
-											<img class="d-flex sidebar-img" src="{{ obj.image.url }}" alt="">
+											<img class="d-flex sidebar-img" src="{% if obj.image %}{{ obj.image.url }}{% else %}{% static 'images/placeholder.svg' %}{% endif %}" alt="">
 											<div class="media-body">
 												<span class="post-tag">
 													<a href="#" class="green-color">{{ obj.category }}</a>
@@ -163,7 +157,7 @@
 								<h3 class="widget-title">Populer Post</h3>
 								{% for obj in popular %}
 								<div class="post-content media">
-									<img class="d-flex sidebar-img" src="{{ obj.image.url }}" alt="">
+									<img class="d-flex sidebar-img" src="{% if obj.image %}{{ obj.image.url }}{% else %}{% static 'images/placeholder.svg' %}{% endif %}" alt="">
 									<div class="media-body align-self-center">
 										<h4 class="post-title">
 											<a href="#">{{ obj.title }}</a>

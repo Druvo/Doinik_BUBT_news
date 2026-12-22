@@ -144,3 +144,7 @@ MEDIA_URL = '/blog_img/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media/images')
 
 AUTH_USER_MODEL = 'Core.User'
+
+# Print emails (e.g. password reset links) to the console in development
+if DEBUG:
+    EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'

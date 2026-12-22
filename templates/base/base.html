@@ -24,7 +24,7 @@
 	<link rel="stylesheet" href="{% static 'css/animate.css' %}">
 
 	<!-- IcoFonts -->
-	<link rel="stylesheet" href="css/icofonts.css' %}">
+	<link rel="stylesheet" href="{% static 'css/icofonts.css' %}">
 
 	<!-- Owl Carousel -->
 	<link rel="stylesheet" href="{% static 'css/owlcarousel.min.css' %}">
@@ -172,11 +172,11 @@
 														<div class="col-12 col-lg-4">
 															<div class="item">
 															{% for objpost in latest_news %}
-																{% if category.name == objpost.category %}
+																{% if obj == objpost.category %}
 																<div class="ts-post-thumb">
-																	<a class="post-cat ts-purple-bg" href="{% url 'details' obj.pk %}">{{ objpost.category }}</a>
+																	<a class="post-cat ts-purple-bg" href="{% url 'details' objpost.pk %}">{{ objpost.category }}</a>
 																	<a href="{% url 'details' objpost.pk %}">
-																		<img class="img-fluid" src="{{ objpost.image.url }}" alt="">
+																		<img class="img-fluid" src="{% if objpost.image %}{{ objpost.image.url }}{% else %}{% static 'images/placeholder.svg' %}{% endif %}" alt="">
 																	</a>
 																</div>
 																<div class="post-content">
@@ -199,7 +199,6 @@
 									<li>
 										<a href="{% url 'logout' %}">Logout</a>
 									</li>
-									{}
 									{% endif %}
 								</ul>
 								<!--nav menu end-->
