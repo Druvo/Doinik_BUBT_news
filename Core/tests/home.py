@@ -24,7 +24,7 @@ class HomePageViewTests(TestCase):
         self.assertNotContains(self.response, 'This is not is home page')
 
     def test_home_url_resolve_homepageview(self):
-        view = resolve('/en/')
+        view = resolve('/')
         self.assertEqual(
             view.func.__name__, HomePageView.as_view().__name__
         )
